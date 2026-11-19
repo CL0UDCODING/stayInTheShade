@@ -1,11 +1,18 @@
 var map = L.map("map", {maxZoom: 100}).setView([0, 0], 5);
-const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {}).addTo(map);
+
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 100,
+    maxNativeZoom: 120
+}).addTo(map);
+
 const apiKey = API_KEY;
 const provider = new GeoSearch.OpenStreetMapProvider();
+
 const searchControl = new GeoSearch.SearchControl({
     provider,
     style: "button",
 });
+
 var baseLayers = {
     "OpenStreetMap": osm
 }
@@ -42,7 +49,7 @@ function updateMap(url) {
                 var layer = new GeoRasterLayer ({
                     georaster: georaster,
                     opacity: 0.7,
-                    resolution: 128
+                    // resolution: 256
                 });
                 layer.addTo(map);
                 map.fitBounds(layer.getBounds());
