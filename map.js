@@ -1,21 +1,29 @@
-var map = L.map("map", {maxZoom: 100}).setView([0, 0], 5);
+import * as L from "leaflet";
+import { maplibreGL } from "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs";
+import * as GeoSearch from "geosearch";
 
-const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 100,
-    maxNativeZoom: 120
+var map = L.map("map", {
+    maxBounds: [[180, -Infinity], [-180, Infinity]],
+    maxBoundsViscosity: 1,
+    minZoom: 1,
+    zoomSnap: 0
+  }).setView([38.912753, -77.032194], 3);
+
+var gl = maplibreGL({
+  style: 'https://demotiles.maplibre.org/style.json',
 }).addTo(map);
 
 const apiKey = API_KEY;
 const provider = new GeoSearch.OpenStreetMapProvider();
 
-const searchControl = new GeoSearch.SearchControl({
+const searchControl = new GeoSearch.GeoSearchControl({
     provider,
     style: "button",
 });
 
-var baseLayers = {
-    "OpenStreetMap": osm
-}
+// var baseLayers = {
+//     "OpenStreetMap": osm
+// }
 map.addControl(searchControl);
 
 function buttonClicked() {
