@@ -1,6 +1,7 @@
 import * as L from "leaflet";
 import { maplibreGL } from "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs";
-import * as GeoSearch from "geosearch";
+import { OpenStreetMapProvider, GeoSearchControl } from "geosearch";
+import { API_KEY } from "./config.js";
 
 var map = L.map("map", {
     maxBounds: [[180, -Infinity], [-180, Infinity]],
@@ -14,9 +15,9 @@ var gl = maplibreGL({
 }).addTo(map);
 
 const apiKey = API_KEY;
-const provider = new GeoSearch.OpenStreetMapProvider();
+const provider = new OpenStreetMapProvider();
 
-const searchControl = new GeoSearch.GeoSearchControl({
+const searchControl = new GeoSearchControl({
     provider,
     style: "button",
 });
