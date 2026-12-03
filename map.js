@@ -1,7 +1,8 @@
-import * as L from "leaflet";
 import { maplibreGL } from "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs";
 import { OpenStreetMapProvider, GeoSearchControl } from "geosearch";
 import { API_KEY } from "./config.js";
+import "georaster";
+import "georaster-layer"
 
 var map = L.map("map", {
     maxBounds: [[180, -Infinity], [-180, Infinity]],
@@ -11,8 +12,10 @@ var map = L.map("map", {
   }).setView([38.912753, -77.032194], 3);
 
 var gl = maplibreGL({
-  style: 'https://demotiles.maplibre.org/style.json',
+  style: 'https://tiles.openfreemap.org/styles/bright',
 }).addTo(map);
+
+var opacitySet = 0.1;
 
 const apiKey = API_KEY;
 const provider = new OpenStreetMapProvider();
@@ -20,12 +23,21 @@ const provider = new OpenStreetMapProvider();
 const searchControl = new GeoSearchControl({
     provider,
     style: "button",
+    autoComplete: false
 });
 
 // var baseLayers = {
 //     "OpenStreetMap": osm
 // }
 map.addControl(searchControl);
+
+document.getElementById("submitButton").addEventListener("click", buttonClicked);
+document.getElementById("opacity").addEventListener("change", updateOpacity);
+
+function updateOpacity() {
+    opacitySet = document.getElementById("opacity").value;
+    updateMap();
+}
 
 function buttonClicked() {
 
@@ -57,8 +69,7 @@ function updateMap(url) {
                 console.log("georaster: ", georaster)
                 var layer = new GeoRasterLayer ({
                     georaster: georaster,
-                    opacity: 0.7,
-                    // resolution: 256
+                    opacity: opacitySet,
                 });
                 layer.addTo(map);
                 map.fitBounds(layer.getBounds());
