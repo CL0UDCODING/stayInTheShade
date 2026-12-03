@@ -16,19 +16,19 @@ var gl = maplibreGL({
 }).addTo(map);
 
 var opacitySet = 0.5;
-
+var layer;
+var lat;
+var long;
+var marker = new L.Marker([19.43074, -99.14794]).addTo(map);;
+var radius;
 const apiKey = API_KEY;
-const provider = new OpenStreetMapProvider();
 
+const provider = new OpenStreetMapProvider();
 const searchControl = new GeoSearchControl({
     provider,
     style: "button",
     autoComplete: false
 });
-
-// var baseLayers = {
-//     "OpenStreetMap": osm
-// }
 map.addControl(searchControl);
 
 document.getElementById("submitButton").addEventListener("click", buttonClicked);
@@ -36,14 +36,21 @@ document.getElementById("opacity").addEventListener("change", updateOpacity);
 
 function updateOpacity() {
     opacitySet = document.getElementById("opacity").value;
-    updateMap();
+}
+
+map.on('click', onMapClick);
+
+function onMapClick(e) {
+    marker.setLatLng(e.latlng);
+    lat = e.latlng.lat;
+    long = e.latlng.lng;
 }
 
 function buttonClicked() {
 
     const firstParams = {
-    "location.latitude": "19.43074",
-    "location.longitude": "-99.14794",
+    "location.latitude": lat,
+    "location.longitude": long,
     "radius_meters": "50",
     "view": "FULL_LAYERS",
     "requiredQuality": "BASE",
@@ -67,14 +74,13 @@ function updateMap(url) {
         .then(arrayBuffer => {
             parseGeoraster(arrayBuffer).then(georaster => {
                 console.log("georaster: ", georaster)
-                var layer = new GeoRasterLayer ({
+                // layer.remove();
+                layer = new GeoRasterLayer ({
                     georaster: georaster,
-                    opacity: opacitySet,
+                    opacity: opacitySet
                 });
                 layer.addTo(map);
                 map.fitBounds(layer.getBounds());
-
-                L.control.layers()
             });
         });
     
