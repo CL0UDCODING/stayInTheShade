@@ -15,7 +15,7 @@ var gl = maplibreGL({
   style: 'https://tiles.openfreemap.org/styles/bright',
 }).addTo(map);
 
-var opacitySet = 0.1;
+var opacitySet = 0.5;
 
 const apiKey = API_KEY;
 const provider = new OpenStreetMapProvider();
